@@ -1,9 +1,9 @@
 import axios from "axios";
-import react, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Admin from "./Admin";
 import Child from "./Child";
 
-function Home({accountKey, childName}) {
+function Home({accountKey, childName, accountRetrieved}) {
     const [data, setData] = useState(null);
 
     useEffect(() => {
@@ -11,12 +11,20 @@ function Home({accountKey, childName}) {
             let url = 'http://localhost:3000/api/v1/accounts/' + accountKey;
             axios.get(url, null)
                 .then((response) => {
-                console.log(response);
-                setData(response.data.data);
+                    console.log(response);
+                    setData(response.data.data);
                 })
-                .catch((err) => console.log(err));
+                .catch((err) =>{
+                    console.log(err);
+                });
         }
     }, [accountKey, data]);
+
+    useEffect(() => {
+        if (data !== null){
+            accountRetrieved(data);
+        }
+    }, [data, accountRetrieved])
 
     return (
     <div className="flex flex-wrap container mx-auto">

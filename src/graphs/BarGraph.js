@@ -68,9 +68,9 @@ export default function BarGraph({kpChild, maxPoints}) {
     }
 
     return (
-        <div className="w-full h-full bg-white border border-black flex">
+        <div className="w-full h-full bg-white border border-black flex rounded-lg">
             {graphColor ?
-            <div className="h-full text-end bg-green-500 flex justify-end items-center rounded-r-lg"
+            <div className="h-full text-end bg-green-500 flex justify-end items-center rounded-lg"
                 style={graphColor.style}
             >
                 <div className="pe-4 text-2xl">

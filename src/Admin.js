@@ -1,5 +1,6 @@
 import axios from "axios";
-import react, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import Child from "./Child";
 
 export default function Admin({accountKey, kpData}) {
     const [data, setData] = useState(kpData);
@@ -37,15 +38,11 @@ export default function Admin({accountKey, kpData}) {
         {/* <div>
             {data ? JSON.stringify(data, null, 2) : ' no data in admin '}
         </div> */}
-        <div className="w-full">
-            HI there {data?.admin.name}
-        </div>
         {data?.kids.map(k => {
             return (
             <div className="flex gap-2 w-full justify-center items-center">
                 <div><button onClick={() => adjustPoints(k.name, -1)}> - </button></div>
-                <div>{k.name}</div>
-                <div>{k.points}</div>
+                <Child kpChild={k} maxPoints={kpData.maxPoints} key={k.name}></Child>
                 <div><button onClick={() => adjustPoints(k.name, 1)}> + </button></div>
             </div>
                 
