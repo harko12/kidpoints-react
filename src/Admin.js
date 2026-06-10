@@ -115,12 +115,12 @@ export default function Admin({kpData, adminEnabled, accountRetrieved}) {
 
     return (
     <div className="flex flex-wrap container">
-        <div className="w-full">
+        {/* <div className="w-full">
             kpData: {data ? JSON.stringify(kpData, null, 2) : ' no data in admin '}
         </div>
         <div className="w-full">
             state data: {data ? JSON.stringify(data, null, 2) : ' no data in admin '}
-        </div>
+        </div> */}
         {data && showAdmin ?
         <>
         <div className={`flex bg-black text-white sepia-[50] p-4 rounded-xl mx-auto ${adminValidated ? 'hidden': ''}`}

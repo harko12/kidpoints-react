@@ -72,7 +72,6 @@ function App() {
 
   return (
     <div className="App">
-      show about: {showAbout ? "yeah" : 'no'}
       <Modal open={showAbout}
         cancel={{f: () => {setShowAbout(false)}}}
         primary={{label: 'Got it!', f: () => {setShowAbout(false)}}}
@@ -158,7 +157,8 @@ function App() {
               className="" 
               label="Account #"
               value={accountInput} 
-              setValue={(ac) => setAccountInput(ac)}>
+              setValue={(ac) => setAccountInput(ac)}
+              useChange={true}>
             </LabelledInput>
             <button className="mx-2 px-2 bg-gray-100 disabled:bg-gray-500 text-black w-8 h-8 m-auto" type="button"
               disabled={!accountInputValid}
