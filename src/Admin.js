@@ -2,6 +2,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import Child from "./Child";
 import LabelledInput from "./components/LabelledInput";
+import appData from './config/app.json';
 
 export default function Admin({kpData, adminEnabled, accountRetrieved}) {
     const [data, setData] = useState(kpData);
@@ -46,7 +47,7 @@ export default function Admin({kpData, adminEnabled, accountRetrieved}) {
         }
 
         if (changed){
-            let url = 'http://localhost:3000/api/v1/accounts/kids/' + data.accountKey;
+            let url = `${appData.apiUrl}accounts/kids/${data.accountKey}`;
             axios.put(url, {kidData: data.kids})
                 .then((response) => {
                 console.log(response);
@@ -58,7 +59,7 @@ export default function Admin({kpData, adminEnabled, accountRetrieved}) {
     }
 
     function save() {
-        let url = 'http://localhost:3000/api/v1/accounts/' + data.accountKey;
+        let url = `${appData.apiUrl}accounts/${data.accountKey}`;
         axios.put(url, {accountData: data})
             .then((response) => {
             console.log(response);

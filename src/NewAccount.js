@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import LabelledInput from "./components/LabelledInput";
 import axios from "axios";
+import appData from "./config/app.json";
 
 export default function NewAccount({accountCreated}) {
     let defaultFormData = {
@@ -20,7 +21,7 @@ export default function NewAccount({accountCreated}) {
     }, [formData]);
 
     function addAccount() {
-        let url = 'http://localhost:3000/api/v1/accounts/';
+        let url = `${appData.apiUrl}accounts/`;
         axios.post(url, {accountData: formData})
             .then((response) => {
             console.log('account create: ' , response);

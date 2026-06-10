@@ -7,6 +7,7 @@ import LabelledInput from './components/LabelledInput';
 import axios from 'axios';
 import Child from './Child';
 import Admin from './Admin';
+import appData from './config/app.json';
 
 function App() {
 
@@ -50,7 +51,7 @@ function App() {
   }, [accountKey]);
 
   const getAccountByKey = useCallback((accountKey) => {
-    let url = 'http://localhost:3000/api/v1/accounts/' + accountKey;
+    let url = appData.apiUrl+'accounts/' + accountKey;
     axios.get(url, null)
         .then((response) => {
             console.log('loaded account from parm', response);

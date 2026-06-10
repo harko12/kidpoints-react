@@ -1,0 +1,4 @@
+{
+    "apiUrl": "http://<url to the kidpoints api instance (http://localhost/api/v1/)",
+    "appUrl": "http://<url to the running kidpoints instance>"
+}
