@@ -21,8 +21,8 @@ export default function Modal(props) {
     if (!open) return null;
 
     return (
-        <div className="fixed flex justify-center items-center w-[100vw] h-[100vh] z-50 bg-black/30 sepia-[50]">
-            <div className="bg-white max-w-[80vw] max-h-[80vh] overflow-auto text-start text-xl text-white bg-black p-4 rounded-xl">
+        <div className="fixed flex justify-center items-center w-[100vw] h-[100vh] z-50 bg-black/50 sepia-[50]">
+            <div className="max-w-[80vw] max-h-[80vh] overflow-auto text-start text-xl text-white bg-black p-4 rounded-xl border-2 border-white">
                 {titleContent && 
                 <div className="title">
                     {titleContent}

@@ -87,6 +87,7 @@ function App() {
         cancel={{f: () => {setShowAccountInfo(false)}}}
         primary={{label: 'Ok', f: () => {setShowAccountInfo(false)}}}
         content={
+          loadedAccountData &&
           <div className="flex flex-wrap">
             <div className="w-full">
               <p>Here is some important information regarding your account.  You can use this information, and these links to get in from any browser.  You can share the child links with the kids so they can keep track of there points on their own devices, if they have them.</p>
@@ -192,7 +193,7 @@ function App() {
                   })}
               </>
           :
-              <Admin kpData={loadedAccountData} adminEnabled={showAdminMode}></Admin>
+              <Admin kpData={loadedAccountData} adminEnabled={showAdminMode} accountRetrieved={(accountData) => accountRetrieved(accountData)}></Admin>
           }
       </div>
 
