@@ -22,7 +22,7 @@ export default function Modal(props) {
 
     return (
         <div className="fixed flex justify-center items-center w-[100vw] h-[100vh] z-50 bg-black/50 sepia-[50]">
-            <div className="max-w-[80vw] max-h-[80vh] overflow-auto text-start text-xl text-white bg-black p-4 rounded-xl border-2 border-white">
+            <div className="relative max-w-[80vw] max-h-[80vh] text-start text-xl text-white bg-black p-4 rounded-xl border-2 border-white">
                 {titleContent && 
                 <div className="title">
                     {titleContent}
@@ -32,11 +32,13 @@ export default function Modal(props) {
                 </div>
                 }
 
-                <div className="body">
-                    {content}
+                <div className="body max-w-[75vw] max-h-[75vh]  overflow-auto">
+                    <div className="bodyContent h-fit">
+                        {content}
+                    </div>
                 </div>
 
-                <div className="footer flex justify-end items-center gap-2 py-2 mt-4 border-t-2 border-white">
+                <div className="absolute -bottom-8 right-0 flex justify-end items-center gap-2 py-2 mt-4">
                     {secondary &&
                     <button
                         className="mx-2 px-2 bg-gray-100 disabled:bg-gray-500 text-black w-8 h-8 m-auto"

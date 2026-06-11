@@ -23,6 +23,7 @@ function App() {
   const [showAbout, setShowAbout] = useState(false);
   const [showAccountInfo, setShowAccountInfo] = useState(false);
   const [showAdminMode, setShowAdminMode] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
 
   useEffect(() => {
     // validate the account key
@@ -89,29 +90,37 @@ function App() {
         content={
           loadedAccountData &&
           <div className="flex flex-wrap">
-            <div className="w-full">
+            <div className="w-full text-center md:text-start">
               <p>Here is some important information regarding your account.  You can use this information, and these links to get in from any browser.  You can share the child links with the kids so they can keep track of there points on their own devices, if they have them.</p>
             </div>
-            <div className="w-1/3 my-2 justify-start">
-              Account Key
+            <div className="w-full md:w-1/3 my-2 text-center md:text-start">
+              Account Key: {loadedAccountData.accountKey}
             </div>
-            <div className="w-2/3 my-2 justify-start">
-              {loadedAccountData.accountKey}
-            </div>
-            <div className="w-1/3 my-2 justify-start">
-              Direct Account Link
-            </div>
-            <div className="w-2/3 my-2 justify-start">
-               {encodeURI(`http://${window.location.host}?accountKey=${loadedAccountData.accountKey}`)}
+            <div className="w-full flex md:w-1/3 my-2">
+              <a className="w-2/3 text-start" 
+                href={encodeURI(`http://${window.location.host}?accountKey=${loadedAccountData.accountKey}`)} >
+                  Direct Account Link
+              </a>
+              <button className="mx-2 px-2 bg-gray-100 disabled:bg-gray-500 text-black h-8 m-auto" type="button"  
+                onClick={() => {navigator.clipboard.writeText(encodeURI(`http://${window.location.host}?accountKey=${loadedAccountData.accountKey}`))}} 
+              >
+                copy
+              </button>
             </div>
             {loadedAccountData.kids.map(k => {
               return(
               <>
-            <div className="w-1/3 my-2 justify-start">
-              {k.name} Account Link
-            </div>
-            <div className="w-2/3 my-2 justify-start">
-               {encodeURI(`http://${window.location.host}?accountKey=${loadedAccountData.accountKey}&childName=${k.name}`)}
+            <div className="w-full flex md:w-1/3 my-2 text-center md:text-start">
+              <a className="w-2/3 text-start"
+                href={encodeURI(`http://${window.location.host}?accountKey=${loadedAccountData.accountKey}&childName=${k.name}`)} 
+              >
+                {k.name} Account Link
+              </a>
+              <button className="mx-2 px-2 bg-gray-100 disabled:bg-gray-500 text-black h-8 m-auto" type="button"  
+                onClick={() => {navigator.clipboard.writeText(encodeURI(`http://${window.location.host}?accountKey=${loadedAccountData.accountKey}&childName=${k.name}`))}} 
+              >
+                copy
+              </button>
             </div>
               </>
               )
@@ -122,9 +131,22 @@ function App() {
           </div>
         }
       />
-      <header className={`${!accountLoaded ?  "h-[100lvh]" : "h-fit"} bg-center bg-cover sepia-[50]`} 
+      <Modal open={showHelp}
+        cancel={{f: () => {setShowHelp(false)}}}
+        primary={{label: 'Got it!', f: () => {setShowHelp(false)}}}
+        content={
+          <div className="flex flex-wrap">
+            <div className="w-full">
+              <p className="my-2">New to KidPoints?  Here's what you need to know:</p>
+              <p className="my-2">If you know your account number, type it into the 'Account #' box, and click the arrow button.  That will take you to your account.</p>
+              <p className="my-2">If you don't have an account yet, click the + and put in your information.  The 'Passcode' field will be what you put in to administrate your account, so make sure you keep it safe!.  Once you have added in the info, click the arrow.  Your account will be created, and you will go to the account screen.</p>
+            </div>
+          </div>
+        }
+      />
+      <header className={` ${!accountLoaded ?  "h-[100lvh]" : "h-fit"} bg-center bg-cover sepia-[50]`} 
         style={{ backgroundImage: `url(${logoBgImage})`}}>
-        <div className="text-white text-2xl p-4 bg-black/50 flex items-center">
+        <div className="flex flex-wrap text-white text-2xl p-4 bg-black/50 flex items-center">
         {accountLoaded ? 
           childName ?
         <>
@@ -133,13 +155,12 @@ function App() {
         </>
           :
         <>
-          <div className="w-1/3 text-start px-4">Welcome to kid points</div> 
-          <div className="w-1/3 text-center px-4">{loadedAccountData.admin.name}</div> 
-          <div className="w-1/3 flex justify-end px-4">
+          <div className="w-full md:w-1/3 text-center md:text-start px-4">Welcome {loadedAccountData.admin.name}!</div> 
+          <div className="w-full md:w-1/3 flex justify-end px-4">
             <button className="mx-2 px-2 bg-gray-100 disabled:bg-gray-500 text-black h-8 m-auto" type="button"
               onClick={() => {setShowAdminMode(() => !showAdminMode)}}
             >
-              <span className="text-lg">&#8594; {showAdminMode ? ' user mode' : ' admin mode'}</span>
+              <span className="text-lg">{showAdminMode ? '<- user mode' : '-> admin mode'}</span>
             </button>
             <button className="mx-2 px-2 bg-gray-100 disabled:bg-gray-500 text-black h-8 m-auto" type="button"
               onClick={() => {setShowAccountInfo(true)}}
@@ -150,9 +171,27 @@ function App() {
         </>
         :
         <>
-          <div className="w-full md:w-1/3 text-center cursor-pointer" onClick={() => {setShowAbout(true)}}><span>About Us</span></div> 
+          <div className="hidden md:flex md:w-1/3 text-lg text-center cursor-pointer" 
+          >
+            <div className="w-1/2 text-center" onClick={() => {setShowAbout(true)}}>
+              About Us
+            </div>
+            <div className="w-1/2 text-center" onClick={() => {setShowHelp(true)}}>
+              Need Help?
+            </div>
+          </div> 
+          <div className="absolute md:hidden top-2 left-2 text-center cursor-pointer" 
+            onClick={() => {setShowAbout(true)}}
+          >
+              <div className="inline-flex items-center justify-center border-2 rounded-full w-8 h-8"><span>I</span></div>
+          </div> 
+          <div className="absolute md:hidden top-2 right-2 text-center cursor-pointer" 
+            onClick={() => {setShowHelp(true)}}
+          >
+              <div className="inline-flex items-center justify-center border-2 rounded-full w-8 h-8"><span>?</span></div>
+          </div> 
           <div className="w-full md:w-1/3 text-center">Welcome to kid points</div> 
-          <div className="w-full md:w-1/3 flex items-center justify-end">
+          <div className="w-full md:w-1/3 flex items-center justify-center md:justify-end">
             <LabelledInput 
               className="" 
               label="Account #"

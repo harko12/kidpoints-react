@@ -123,7 +123,7 @@ export default function Admin({kpData, adminEnabled, accountRetrieved}) {
         </div> */}
         {data && showAdmin ?
         <>
-        <div className={`flex bg-black text-white sepia-[50] p-4 rounded-xl mx-auto ${adminValidated ? 'hidden': ''}`}
+        <div className={`flex items-center bg-black text-white sepia-[50] p-4 rounded-xl mx-auto ${adminValidated ? 'hidden': ''}`}
         >
             <LabelledInput className="" label="Admin Code" value={adminCode} setValue={(code) => setAdminCode(code)}></LabelledInput>
             <div className="p-2">
