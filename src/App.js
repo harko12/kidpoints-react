@@ -37,7 +37,7 @@ function App() {
   const accountRetrieved = useCallback((accountData) => {
     if (accountData){
       // successfully loaded an account
-      console.log('home loaded some valid data', accountData);
+      // console.log('home loaded some valid data', accountData);
       setAccountLoaded(true);
       setLoadedAccountData(accountData);
       setShowCreateAccount(false);
@@ -55,7 +55,7 @@ function App() {
     let url = appData.apiUrl+'accounts/' + accountKey;
     axios.get(url, null)
         .then((response) => {
-            console.log('loaded account from parm', response);
+            // console.log('loaded account from parm', response);
             accountRetrieved(response.data.data);
             // setLoadedAccountData(response.data.data);
         })

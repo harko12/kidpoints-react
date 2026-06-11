@@ -40,7 +40,7 @@ export default function Admin({kpData, adminEnabled, accountRetrieved}) {
             let k = data.kids[lcv];
             if (k.name === name){
                 let newValue = k.points + amount;
-                console.log(`adjusting value for ${name} to ${newValue}`);
+                // console.log(`adjusting value for ${name} to ${newValue}`);
                 k.points = newValue;
                 changed = true;
             }
@@ -50,7 +50,7 @@ export default function Admin({kpData, adminEnabled, accountRetrieved}) {
             let url = `${appData.apiUrl}accounts/kids/${data.accountKey}`;
             axios.put(url, {kidData: data.kids})
                 .then((response) => {
-                console.log(response);
+                // console.log(response);
                 // setData(response.data.data);
                 accountRetrieved(response.data.data);
                 })
@@ -62,7 +62,7 @@ export default function Admin({kpData, adminEnabled, accountRetrieved}) {
         let url = `${appData.apiUrl}accounts/${data.accountKey}`;
         axios.put(url, {accountData: data})
             .then((response) => {
-            console.log(response);
+            // console.log(response);
             // setData(response.data.data);
             accountRetrieved(response.data.data);
 
@@ -80,7 +80,7 @@ export default function Admin({kpData, adminEnabled, accountRetrieved}) {
             mp = 10;
         }
         let workData = getWorkData();
-        console.log('setting max points to ', mp);
+        // console.log('setting max points to ', mp);
         workData.maxPoints = mp;
         setData(workData);
     }
@@ -192,9 +192,7 @@ export default function Admin({kpData, adminEnabled, accountRetrieved}) {
                 data?.kids.map(k => {
                     return (
                     <div className="flex gap-2 w-full justify-center items-center">
-                        <div><button onClick={() => adjustPoints(k.name, -1)}> - </button></div>
-                        <Child kpChild={k} maxPoints={data.maxPoints} key={k.name}></Child>
-                        <div><button onClick={() => adjustPoints(k.name, 1)}> + </button></div>
+                        <Child kpChild={k} adjustPoints={adjustPoints} maxPoints={data.maxPoints} key={k.name}></Child>
                     </div>
                         
                     )

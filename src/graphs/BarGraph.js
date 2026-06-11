@@ -21,7 +21,7 @@ export default function BarGraph({kpChild, maxPoints}) {
     useEffect(() => {
         if (childData){
             let result = getColor(childData.points, maxPoints);
-            console.log(result);
+            // console.log(result);
             setGraphColor(result);
         } 
     }, [childData, maxPoints]);
