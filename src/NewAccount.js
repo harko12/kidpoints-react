@@ -24,7 +24,7 @@ export default function NewAccount({accountCreated}) {
         let url = `${appData.apiUrl}accounts/`;
         axios.post(url, {accountData: formData})
             .then((response) => {
-            console.log('account create: ' , response);
+            // console.log('account create: ' , response);
             accountCreated(response.data.data);
             })
             .catch((err) => console.log(err));
